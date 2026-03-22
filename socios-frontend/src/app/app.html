@@ -1,0 +1,55 @@
+<div class="container mt-5 pb-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+
+      <div class="card shadow-lg border-danger">
+
+        <div class="card-header bg-danger text-white d-flex align-items-center py-3">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Escudo_del_Club_Atl%C3%A9tico_Independiente.svg/1200px-Escudo_del_Club_Atl%C3%A9tico_Independiente.svg.png"
+               alt="CAI" width="45" height="45" class="me-3 bg-white rounded-circle p-1 shadow-sm">
+          <div>
+            <h5 class="mb-0 text-uppercase fw-bold">Asistente CAI</h5>
+            <small class="opacity-75">Club Atlético Independiente de Dolores</small>
+          </div>
+        </div>
+
+        <div #scrollMe class="card-body" style="height: 450px; overflow-y: auto; display: flex; flex-direction: column;">
+
+          <div *ngFor="let m of historial" class="bubble-container">
+            <div [ngClass]="m.esBot ? 'bubble bot-style' : 'bubble user-style'">
+              <span class="sender-name">{{ m.esBot ? 'CAI Bot' : 'Vos' }}</span>
+              {{ m.texto }}
+            </div>
+          </div>
+
+          <div *ngIf="cargando" class="bubble bot-style" style="width: fit-content; align-self: flex-start;">
+            <span class="sender-name">CAI Bot</span>
+            <div class="d-flex align-items-center">
+              <div class="spinner-border spinner-border-sm text-danger me-2" role="status"></div>
+              <span>Escribiendo...</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card-footer bg-white border-top-0">
+          <div class="input-group p-1">
+            <input type="text"
+                   [(ngModel)]="pregunta"
+                   (keyup.enter)="enviarPregunta()"
+                   class="form-control rounded-pill-start border-danger px-3"
+                   placeholder="Escribí tu consulta aquí..."
+                   [disabled]="cargando">
+
+            <button (click)="enviarPregunta()"
+                    class="btn btn-danger rounded-pill-end px-4"
+                    [disabled]="cargando || !pregunta.trim()">
+              Enviar
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

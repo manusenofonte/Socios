@@ -1,2 +1,15 @@
+# --- BACKEND (.NET) ---
 bin/
 obj/
+.vs/
+*.user
+
+# --- FRONTEND (Angular) ---
+**/node_modules/
+**/dist/
+**/.angular/
+**/tmp/
+
+# --- GENERAL ---
+.DS_Store
+Thumbs.db

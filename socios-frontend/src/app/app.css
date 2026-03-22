@@ -1,0 +1,76 @@
+/* 1. Fondo del Chat y Scrollbar */
+.card-body {
+  background-color: #e5ddd5 !important;
+  padding: 20px !important;
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: #dc3545 #e5ddd5; /* Rojo CAI y fondo beige */
+}
+
+  /* Scrollbar para Chrome, Edge y Safari */
+  .card-body::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .card-body::-webkit-scrollbar-track {
+    background: #e5ddd5;
+  }
+
+  .card-body::-webkit-scrollbar-thumb {
+    background: #dc3545;
+    border-radius: 10px;
+  }
+
+/* 2. Contenedores de Mensajes */
+.bubble-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.bubble {
+  max-width: 85%;
+  padding: 10px 15px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+/* 3. Estilos de las Burbujas */
+
+/* CAI Bot (Blanco, alineado a la izquierda) */
+.bot-style {
+  background-color: #ffffff;
+  color: #333333;
+  border-radius: 0 15px 15px 15px; /* Punta arriba-izquierda */
+  align-self: flex-start;
+}
+
+/* Usuario (Rojo Independiente, alineado a la derecha) */
+.user-style {
+  background-color: #dc3545;
+  color: white;
+  border-radius: 15px 15px 0 15px; /* Punta arriba-derecha */
+  align-self: flex-end;
+}
+
+/* 4. Detalles del Texto */
+.sender-name {
+  font-weight: bold;
+  font-size: 0.70rem;
+  margin-bottom: 3px;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.8;
+}
+
+/* Ajuste del Spinner de Carga */
+.spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+  border-width: 0.15em;
+}
