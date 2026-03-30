@@ -1,4 +1,4 @@
-# 🤖 Asistente Virtual - Club Atlético Independiente de Dolores
+# 🤖 Asistente Virtual -
 
 Sistema de gestión de consultas automatizadas (Chatbot) desarrollado para el **CAI Dolores**. El proyecto integra un chatbot inteligente capaz de responder dudas sobre cuotas, trámites y actividades del club, consultando una base de datos en tiempo real.
 
