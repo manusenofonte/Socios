@@ -33,16 +33,32 @@
         </div>
 
         <div class="card-footer bg-white border-top-0">
+
+          <div class="mb-3">
+            <div class="category-label">¿En qué categoría te puedo ayudar?</div>
+
+            <div class="categories-wrapper">
+              <button *ngFor="let categoria of categorias"
+                      type="button"
+                      class="category-chip"
+                      [ngClass]="{ 'chip-active': categoriaSeleccionada === categoria }"
+                      (click)="seleccionarCategoria(categoria)"
+                      [disabled]="cargando">
+                {{ categoria }}
+              </button>
+            </div>
+          </div>
+
           <div class="input-group p-1">
             <input type="text"
                    [(ngModel)]="pregunta"
                    (keyup.enter)="enviarPregunta()"
-                   class="form-control rounded-pill-start border-danger px-3"
+                   class="form-control border-danger px-3"
                    placeholder="Escribí tu consulta aquí..."
                    [disabled]="cargando">
 
             <button (click)="enviarPregunta()"
-                    class="btn btn-danger rounded-pill-end px-4"
+                    class="btn btn-danger px-4"
                     [disabled]="cargando || !pregunta.trim()">
               Enviar
             </button>
